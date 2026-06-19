@@ -59,29 +59,31 @@ export function AppShell({ children }: { children: ReactNode }) {
           {NAV.map((item) => {
             const active =
               pathname === item.to || (item.to !== "/dashboard" && pathname.startsWith(item.to));
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                disabled={item.phase !== undefined}
-                className={[
-                  "flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors",
-                  active
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                    : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
-                  item.phase !== undefined ? "cursor-not-allowed opacity-50" : "",
-                ].join(" ")}
-                onClick={(e) => {
-                  if (item.phase !== undefined) e.preventDefault();
-                }}
-              >
-                <item.icon className="h-4 w-4" />
-                <span className="flex-1">{item.label}</span>
-                {item.phase !== undefined && (
+            const baseCls =
+              "flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors";
+            const stateCls = active
+              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+              : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground";
+
+            if (item.phase !== undefined) {
+              return (
+                <div
+                  key={item.to}
+                  className={`${baseCls} ${stateCls} cursor-not-allowed opacity-50`}
+                  title={`Coming in Phase ${item.phase}`}
+                >
+                  <item.icon className="h-4 w-4" />
+                  <span className="flex-1">{item.label}</span>
                   <span className="rounded bg-sidebar-accent/50 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider">
                     P{item.phase}
                   </span>
-                )}
+                </div>
+              );
+            }
+            return (
+              <Link key={item.to} to={item.to} className={`${baseCls} ${stateCls}`}>
+                <item.icon className="h-4 w-4" />
+                <span className="flex-1">{item.label}</span>
               </Link>
             );
           })}

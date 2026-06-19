@@ -29,9 +29,9 @@ import {
 const NAV: { to: string; label: string; icon: typeof LayoutDashboard; phase?: number }[] = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/companies", label: "Companies", icon: Building2 },
-  { to: "/customers", label: "Customers", icon: Users, phase: 2 },
-  { to: "/suppliers", label: "Suppliers", icon: Truck, phase: 2 },
-  { to: "/inventory", label: "Inventory", icon: Boxes, phase: 2 },
+  { to: "/customers", label: "Customers", icon: Users },
+  { to: "/suppliers", label: "Suppliers", icon: Truck },
+  { to: "/inventory", label: "Inventory", icon: Boxes },
   { to: "/sales", label: "Sales", icon: Receipt, phase: 3 },
   { to: "/purchases", label: "Purchases", icon: ShoppingCart, phase: 3 },
   { to: "/accounting", label: "Accounting", icon: BookOpen, phase: 4 },
@@ -89,7 +89,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           })}
         </nav>
         <div className="border-t border-sidebar-border p-3 text-[10px] uppercase tracking-wider text-sidebar-foreground/50">
-          Phase 1 · Foundation
+          Phase 2 · Masters
         </div>
       </aside>
       <div className="flex flex-1 flex-col">

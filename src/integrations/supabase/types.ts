@@ -65,6 +65,157 @@ export type Database = {
         }
         Relationships: []
       }
+      customers: {
+        Row: {
+          billing_address: string | null
+          company_id: string
+          created_at: string
+          created_by: string
+          credit_limit: number
+          deleted_at: string | null
+          email: string | null
+          gst_number: string | null
+          id: string
+          is_active: boolean
+          name: string
+          notes: string | null
+          opening_balance: number
+          pan_number: string | null
+          phone: string | null
+          shipping_address: string | null
+          state: string | null
+          state_code: string | null
+          updated_at: string
+        }
+        Insert: {
+          billing_address?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string
+          credit_limit?: number
+          deleted_at?: string | null
+          email?: string | null
+          gst_number?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          notes?: string | null
+          opening_balance?: number
+          pan_number?: string | null
+          phone?: string | null
+          shipping_address?: string | null
+          state?: string | null
+          state_code?: string | null
+          updated_at?: string
+        }
+        Update: {
+          billing_address?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string
+          credit_limit?: number
+          deleted_at?: string | null
+          email?: string | null
+          gst_number?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          notes?: string | null
+          opening_balance?: number
+          pan_number?: string | null
+          phone?: string | null
+          shipping_address?: string | null
+          state?: string | null
+          state_code?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customers_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          company_id: string
+          created_at: string
+          created_by: string
+          current_stock: number
+          deleted_at: string | null
+          description: string | null
+          gst_rate: number
+          hsn_code: string | null
+          id: string
+          is_active: boolean
+          name: string
+          opening_stock: number
+          product_type: Database["public"]["Enums"]["product_type"]
+          purchase_price: number
+          reorder_level: number
+          sac_code: string | null
+          sale_price: number
+          sku: string
+          unit: string
+          updated_at: string
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          created_by?: string
+          current_stock?: number
+          deleted_at?: string | null
+          description?: string | null
+          gst_rate?: number
+          hsn_code?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          opening_stock?: number
+          product_type?: Database["public"]["Enums"]["product_type"]
+          purchase_price?: number
+          reorder_level?: number
+          sac_code?: string | null
+          sale_price?: number
+          sku: string
+          unit?: string
+          updated_at?: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          created_by?: string
+          current_stock?: number
+          deleted_at?: string | null
+          description?: string | null
+          gst_rate?: number
+          hsn_code?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          opening_stock?: number
+          product_type?: Database["public"]["Enums"]["product_type"]
+          purchase_price?: number
+          reorder_level?: number
+          sac_code?: string | null
+          sale_price?: number
+          sku?: string
+          unit?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -94,6 +245,134 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      stock_movements: {
+        Row: {
+          company_id: string
+          created_at: string
+          created_by: string
+          id: string
+          movement_date: string
+          movement_type: Database["public"]["Enums"]["stock_movement_type"]
+          notes: string | null
+          product_id: string
+          quantity: number
+          reference: string | null
+          unit_cost: number
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          movement_date?: string
+          movement_type: Database["public"]["Enums"]["stock_movement_type"]
+          notes?: string | null
+          product_id: string
+          quantity: number
+          reference?: string | null
+          unit_cost?: number
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          movement_date?: string
+          movement_type?: Database["public"]["Enums"]["stock_movement_type"]
+          notes?: string | null
+          product_id?: string
+          quantity?: number
+          reference?: string | null
+          unit_cost?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_movements_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_movements_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      suppliers: {
+        Row: {
+          billing_address: string | null
+          company_id: string
+          created_at: string
+          created_by: string
+          deleted_at: string | null
+          email: string | null
+          gst_number: string | null
+          id: string
+          is_active: boolean
+          name: string
+          notes: string | null
+          opening_balance: number
+          pan_number: string | null
+          payment_terms_days: number
+          phone: string | null
+          state: string | null
+          state_code: string | null
+          updated_at: string
+        }
+        Insert: {
+          billing_address?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string
+          deleted_at?: string | null
+          email?: string | null
+          gst_number?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          notes?: string | null
+          opening_balance?: number
+          pan_number?: string | null
+          payment_terms_days?: number
+          phone?: string | null
+          state?: string | null
+          state_code?: string | null
+          updated_at?: string
+        }
+        Update: {
+          billing_address?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string
+          deleted_at?: string | null
+          email?: string | null
+          gst_number?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          notes?: string | null
+          opening_balance?: number
+          pan_number?: string | null
+          payment_terms_days?: number
+          phone?: string | null
+          state?: string | null
+          state_code?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "suppliers_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
@@ -153,6 +432,14 @@ export type Database = {
         | "accountant"
         | "sales_executive"
         | "inventory_manager"
+      product_type: "goods" | "service"
+      stock_movement_type:
+        | "opening"
+        | "purchase"
+        | "sale"
+        | "adjustment"
+        | "return_in"
+        | "return_out"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -286,6 +573,15 @@ export const Constants = {
         "accountant",
         "sales_executive",
         "inventory_manager",
+      ],
+      product_type: ["goods", "service"],
+      stock_movement_type: [
+        "opening",
+        "purchase",
+        "sale",
+        "adjustment",
+        "return_in",
+        "return_out",
       ],
     },
   },

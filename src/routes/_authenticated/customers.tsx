@@ -76,8 +76,8 @@ const schema = z.object({
   state_code: z.string().optional().or(z.literal("")),
   billing_address: z.string().trim().max(500).optional().or(z.literal("")),
   shipping_address: z.string().trim().max(500).optional().or(z.literal("")),
-  credit_limit: z.coerce.number().min(0).default(0),
-  opening_balance: z.coerce.number().default(0),
+  credit_limit: z.coerce.number().min(0),
+  opening_balance: z.coerce.number(),
   notes: z.string().trim().max(500).optional().or(z.literal("")),
 });
 type FormVals = z.infer<typeof schema>;

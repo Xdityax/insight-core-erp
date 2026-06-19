@@ -82,15 +82,15 @@ const productSchema = z.object({
   sku: z.string().trim().min(1, "SKU required").max(40),
   name: z.string().trim().min(2).max(120),
   description: z.string().trim().max(500).optional().or(z.literal("")),
-  product_type: z.enum(["goods", "service"]).default("goods"),
+  product_type: z.enum(["goods", "service"]),
   hsn_code: z.string().trim().max(10).optional().or(z.literal("")),
   sac_code: z.string().trim().max(10).optional().or(z.literal("")),
-  unit: z.string().trim().min(1).max(10).default("NOS"),
-  gst_rate: z.coerce.number().min(0).max(28).default(18),
-  sale_price: z.coerce.number().min(0).default(0),
-  purchase_price: z.coerce.number().min(0).default(0),
-  opening_stock: z.coerce.number().min(0).default(0),
-  reorder_level: z.coerce.number().min(0).default(0),
+  unit: z.string().trim().min(1).max(10),
+  gst_rate: z.coerce.number().min(0).max(28),
+  sale_price: z.coerce.number().min(0),
+  purchase_price: z.coerce.number().min(0),
+  opening_stock: z.coerce.number().min(0),
+  reorder_level: z.coerce.number().min(0),
 });
 type ProductForm = z.infer<typeof productSchema>;
 
@@ -453,7 +453,7 @@ function ProductDialog({
 const adjustSchema = z.object({
   movement_type: z.enum(["purchase", "sale", "adjustment", "return_in", "return_out"]),
   quantity: z.coerce.number().refine((n) => n !== 0, "Quantity cannot be zero"),
-  unit_cost: z.coerce.number().min(0).default(0),
+  unit_cost: z.coerce.number().min(0),
   reference: z.string().trim().max(60).optional().or(z.literal("")),
   notes: z.string().trim().max(300).optional().or(z.literal("")),
   movement_date: z.string().min(1),

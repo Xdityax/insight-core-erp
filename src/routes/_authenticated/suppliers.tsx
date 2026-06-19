@@ -73,8 +73,8 @@ const schema = z.object({
   phone: z.string().trim().max(20).optional().or(z.literal("")),
   state_code: z.string().optional().or(z.literal("")),
   billing_address: z.string().trim().max(500).optional().or(z.literal("")),
-  payment_terms_days: z.coerce.number().int().min(0).max(365).default(0),
-  opening_balance: z.coerce.number().default(0),
+  payment_terms_days: z.coerce.number().int().min(0).max(365),
+  opening_balance: z.coerce.number(),
   notes: z.string().trim().max(500).optional().or(z.literal("")),
 });
 type FormVals = z.infer<typeof schema>;

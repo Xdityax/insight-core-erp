@@ -246,6 +246,333 @@ export type Database = {
         }
         Relationships: []
       }
+      purchase_bill_items: {
+        Row: {
+          bill_id: string
+          cgst: number
+          created_at: string
+          description: string
+          discount_pct: number
+          gst_rate: number
+          hsn_code: string | null
+          id: string
+          igst: number
+          line_total: number
+          product_id: string | null
+          quantity: number
+          rate: number
+          sgst: number
+          sort_order: number
+          taxable_amount: number
+          unit: string
+        }
+        Insert: {
+          bill_id: string
+          cgst?: number
+          created_at?: string
+          description: string
+          discount_pct?: number
+          gst_rate?: number
+          hsn_code?: string | null
+          id?: string
+          igst?: number
+          line_total?: number
+          product_id?: string | null
+          quantity?: number
+          rate?: number
+          sgst?: number
+          sort_order?: number
+          taxable_amount?: number
+          unit?: string
+        }
+        Update: {
+          bill_id?: string
+          cgst?: number
+          created_at?: string
+          description?: string
+          discount_pct?: number
+          gst_rate?: number
+          hsn_code?: string | null
+          id?: string
+          igst?: number
+          line_total?: number
+          product_id?: string | null
+          quantity?: number
+          rate?: number
+          sgst?: number
+          sort_order?: number
+          taxable_amount?: number
+          unit?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_bill_items_bill_id_fkey"
+            columns: ["bill_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_bill_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_bills: {
+        Row: {
+          bill_date: string
+          bill_no: string
+          bill_no_seq: number
+          cgst_total: number
+          company_id: string
+          created_at: string
+          created_by: string
+          deleted_at: string | null
+          discount_total: number
+          due_date: string | null
+          id: string
+          igst_total: number
+          notes: string | null
+          place_of_supply: string | null
+          round_off: number
+          sgst_total: number
+          status: Database["public"]["Enums"]["doc_status"]
+          subtotal: number
+          supplier_id: string
+          supplier_invoice_no: string | null
+          total: number
+          updated_at: string
+        }
+        Insert: {
+          bill_date?: string
+          bill_no: string
+          bill_no_seq: number
+          cgst_total?: number
+          company_id: string
+          created_at?: string
+          created_by?: string
+          deleted_at?: string | null
+          discount_total?: number
+          due_date?: string | null
+          id?: string
+          igst_total?: number
+          notes?: string | null
+          place_of_supply?: string | null
+          round_off?: number
+          sgst_total?: number
+          status?: Database["public"]["Enums"]["doc_status"]
+          subtotal?: number
+          supplier_id: string
+          supplier_invoice_no?: string | null
+          total?: number
+          updated_at?: string
+        }
+        Update: {
+          bill_date?: string
+          bill_no?: string
+          bill_no_seq?: number
+          cgst_total?: number
+          company_id?: string
+          created_at?: string
+          created_by?: string
+          deleted_at?: string | null
+          discount_total?: number
+          due_date?: string | null
+          id?: string
+          igst_total?: number
+          notes?: string | null
+          place_of_supply?: string | null
+          round_off?: number
+          sgst_total?: number
+          status?: Database["public"]["Enums"]["doc_status"]
+          subtotal?: number
+          supplier_id?: string
+          supplier_invoice_no?: string | null
+          total?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_bills_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_bills_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sales_invoice_items: {
+        Row: {
+          cgst: number
+          created_at: string
+          description: string
+          discount_pct: number
+          gst_rate: number
+          hsn_code: string | null
+          id: string
+          igst: number
+          invoice_id: string
+          line_total: number
+          product_id: string | null
+          quantity: number
+          rate: number
+          sgst: number
+          sort_order: number
+          taxable_amount: number
+          unit: string
+        }
+        Insert: {
+          cgst?: number
+          created_at?: string
+          description: string
+          discount_pct?: number
+          gst_rate?: number
+          hsn_code?: string | null
+          id?: string
+          igst?: number
+          invoice_id: string
+          line_total?: number
+          product_id?: string | null
+          quantity?: number
+          rate?: number
+          sgst?: number
+          sort_order?: number
+          taxable_amount?: number
+          unit?: string
+        }
+        Update: {
+          cgst?: number
+          created_at?: string
+          description?: string
+          discount_pct?: number
+          gst_rate?: number
+          hsn_code?: string | null
+          id?: string
+          igst?: number
+          invoice_id?: string
+          line_total?: number
+          product_id?: string | null
+          quantity?: number
+          rate?: number
+          sgst?: number
+          sort_order?: number
+          taxable_amount?: number
+          unit?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sales_invoice_items_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "sales_invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoice_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sales_invoices: {
+        Row: {
+          cgst_total: number
+          company_id: string
+          created_at: string
+          created_by: string
+          customer_id: string
+          deleted_at: string | null
+          discount_total: number
+          due_date: string | null
+          id: string
+          igst_total: number
+          invoice_date: string
+          invoice_no: string
+          invoice_no_seq: number
+          notes: string | null
+          place_of_supply: string | null
+          round_off: number
+          sgst_total: number
+          status: Database["public"]["Enums"]["doc_status"]
+          subtotal: number
+          total: number
+          updated_at: string
+        }
+        Insert: {
+          cgst_total?: number
+          company_id: string
+          created_at?: string
+          created_by?: string
+          customer_id: string
+          deleted_at?: string | null
+          discount_total?: number
+          due_date?: string | null
+          id?: string
+          igst_total?: number
+          invoice_date?: string
+          invoice_no: string
+          invoice_no_seq: number
+          notes?: string | null
+          place_of_supply?: string | null
+          round_off?: number
+          sgst_total?: number
+          status?: Database["public"]["Enums"]["doc_status"]
+          subtotal?: number
+          total?: number
+          updated_at?: string
+        }
+        Update: {
+          cgst_total?: number
+          company_id?: string
+          created_at?: string
+          created_by?: string
+          customer_id?: string
+          deleted_at?: string | null
+          discount_total?: number
+          due_date?: string | null
+          id?: string
+          igst_total?: number
+          invoice_date?: string
+          invoice_no?: string
+          invoice_no_seq?: number
+          notes?: string | null
+          place_of_supply?: string | null
+          round_off?: number
+          sgst_total?: number
+          status?: Database["public"]["Enums"]["doc_status"]
+          subtotal?: number
+          total?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sales_invoices_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoices_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       stock_movements: {
         Row: {
           company_id: string
@@ -432,6 +759,7 @@ export type Database = {
         | "accountant"
         | "sales_executive"
         | "inventory_manager"
+      doc_status: "draft" | "posted" | "cancelled"
       product_type: "goods" | "service"
       stock_movement_type:
         | "opening"
@@ -574,6 +902,7 @@ export const Constants = {
         "sales_executive",
         "inventory_manager",
       ],
+      doc_status: ["draft", "posted", "cancelled"],
       product_type: ["goods", "service"],
       stock_movement_type: [
         "opening",

@@ -32,8 +32,8 @@ const NAV: { to: string; label: string; icon: typeof LayoutDashboard; phase?: nu
   { to: "/customers", label: "Customers", icon: Users },
   { to: "/suppliers", label: "Suppliers", icon: Truck },
   { to: "/inventory", label: "Inventory", icon: Boxes },
-  { to: "/sales", label: "Sales", icon: Receipt, phase: 3 },
-  { to: "/purchases", label: "Purchases", icon: ShoppingCart, phase: 3 },
+  { to: "/sales", label: "Sales", icon: Receipt },
+  { to: "/purchases", label: "Purchases", icon: ShoppingCart },
   { to: "/accounting", label: "Accounting", icon: BookOpen, phase: 4 },
   { to: "/banking", label: "Banking", icon: Landmark, phase: 4 },
   { to: "/reports", label: "Reports", icon: FileBarChart2, phase: 4 },
@@ -89,7 +89,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           })}
         </nav>
         <div className="border-t border-sidebar-border p-3 text-[10px] uppercase tracking-wider text-sidebar-foreground/50">
-          Phase 2 · Masters
+          Phase 3 · Sales & Purchase
         </div>
       </aside>
       <div className="flex flex-1 flex-col">

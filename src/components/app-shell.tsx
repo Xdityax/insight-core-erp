@@ -34,9 +34,9 @@ const NAV: { to: string; label: string; icon: typeof LayoutDashboard; phase?: nu
   { to: "/inventory", label: "Inventory", icon: Boxes },
   { to: "/sales", label: "Sales", icon: Receipt },
   { to: "/purchases", label: "Purchases", icon: ShoppingCart },
-  { to: "/accounting", label: "Accounting", icon: BookOpen, phase: 4 },
-  { to: "/banking", label: "Banking", icon: Landmark, phase: 4 },
-  { to: "/reports", label: "Reports", icon: FileBarChart2, phase: 4 },
+  { to: "/accounting", label: "Accounting", icon: BookOpen },
+  { to: "/banking", label: "Banking", icon: Landmark },
+  { to: "/reports", label: "Reports", icon: FileBarChart2 },
 ];
 
 export function AppShell({ children }: { children: ReactNode }) {

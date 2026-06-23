@@ -89,7 +89,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           })}
         </nav>
         <div className="border-t border-sidebar-border p-3 text-[10px] uppercase tracking-wider text-sidebar-foreground/50">
-          Phase 3 · Sales & Purchase
+          Phase 4 · Accounting & Reports
         </div>
       </aside>
       <div className="flex flex-1 flex-col">

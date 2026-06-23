@@ -139,6 +139,137 @@ export type Database = {
           },
         ]
       }
+      ledger_groups: {
+        Row: {
+          company_id: string
+          created_at: string
+          id: string
+          is_system: boolean
+          name: string
+          nature: Database["public"]["Enums"]["ledger_nature"]
+          parent_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          id?: string
+          is_system?: boolean
+          name: string
+          nature: Database["public"]["Enums"]["ledger_nature"]
+          parent_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          id?: string
+          is_system?: boolean
+          name?: string
+          nature?: Database["public"]["Enums"]["ledger_nature"]
+          parent_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ledger_groups_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledger_groups_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "ledger_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ledgers: {
+        Row: {
+          bank_account_no: string | null
+          bank_name: string | null
+          company_id: string
+          created_at: string
+          customer_id: string | null
+          group_id: string
+          id: string
+          ifsc: string | null
+          is_system: boolean
+          name: string
+          notes: string | null
+          opening_balance: number
+          opening_balance_type: string
+          supplier_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          bank_account_no?: string | null
+          bank_name?: string | null
+          company_id: string
+          created_at?: string
+          customer_id?: string | null
+          group_id: string
+          id?: string
+          ifsc?: string | null
+          is_system?: boolean
+          name: string
+          notes?: string | null
+          opening_balance?: number
+          opening_balance_type?: string
+          supplier_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          bank_account_no?: string | null
+          bank_name?: string | null
+          company_id?: string
+          created_at?: string
+          customer_id?: string | null
+          group_id?: string
+          id?: string
+          ifsc?: string | null
+          is_system?: boolean
+          name?: string
+          notes?: string | null
+          opening_balance?: number
+          opening_balance_type?: string
+          supplier_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ledgers_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledgers_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledgers_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "ledger_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledgers_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           company_id: string
@@ -733,6 +864,130 @@ export type Database = {
           },
         ]
       }
+      voucher_entries: {
+        Row: {
+          created_at: string
+          credit: number
+          debit: number
+          id: string
+          ledger_id: string
+          line_no: number
+          narration: string | null
+          voucher_id: string
+        }
+        Insert: {
+          created_at?: string
+          credit?: number
+          debit?: number
+          id?: string
+          ledger_id: string
+          line_no?: number
+          narration?: string | null
+          voucher_id: string
+        }
+        Update: {
+          created_at?: string
+          credit?: number
+          debit?: number
+          id?: string
+          ledger_id?: string
+          line_no?: number
+          narration?: string | null
+          voucher_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "voucher_entries_ledger_id_fkey"
+            columns: ["ledger_id"]
+            isOneToOne: false
+            referencedRelation: "ledgers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "voucher_entries_voucher_id_fkey"
+            columns: ["voucher_id"]
+            isOneToOne: false
+            referencedRelation: "vouchers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vouchers: {
+        Row: {
+          company_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          narration: string | null
+          reference: string | null
+          source_bill_id: string | null
+          source_invoice_id: string | null
+          status: Database["public"]["Enums"]["doc_status"]
+          total_amount: number
+          updated_at: string
+          voucher_date: string
+          voucher_no: string
+          voucher_no_seq: number
+          voucher_type: Database["public"]["Enums"]["voucher_type"]
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          narration?: string | null
+          reference?: string | null
+          source_bill_id?: string | null
+          source_invoice_id?: string | null
+          status?: Database["public"]["Enums"]["doc_status"]
+          total_amount?: number
+          updated_at?: string
+          voucher_date?: string
+          voucher_no: string
+          voucher_no_seq?: number
+          voucher_type: Database["public"]["Enums"]["voucher_type"]
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          narration?: string | null
+          reference?: string | null
+          source_bill_id?: string | null
+          source_invoice_id?: string | null
+          status?: Database["public"]["Enums"]["doc_status"]
+          total_amount?: number
+          updated_at?: string
+          voucher_date?: string
+          voucher_no?: string
+          voucher_no_seq?: number
+          voucher_type?: Database["public"]["Enums"]["voucher_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vouchers_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vouchers_source_bill_id_fkey"
+            columns: ["source_bill_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vouchers_source_invoice_id_fkey"
+            columns: ["source_invoice_id"]
+            isOneToOne: false
+            referencedRelation: "sales_invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -760,6 +1015,7 @@ export type Database = {
         | "sales_executive"
         | "inventory_manager"
       doc_status: "draft" | "posted" | "cancelled"
+      ledger_nature: "assets" | "liabilities" | "income" | "expense" | "equity"
       product_type: "goods" | "service"
       stock_movement_type:
         | "opening"
@@ -768,6 +1024,13 @@ export type Database = {
         | "adjustment"
         | "return_in"
         | "return_out"
+      voucher_type:
+        | "journal"
+        | "payment"
+        | "receipt"
+        | "contra"
+        | "sales"
+        | "purchase"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -903,6 +1166,7 @@ export const Constants = {
         "inventory_manager",
       ],
       doc_status: ["draft", "posted", "cancelled"],
+      ledger_nature: ["assets", "liabilities", "income", "expense", "equity"],
       product_type: ["goods", "service"],
       stock_movement_type: [
         "opening",
@@ -911,6 +1175,14 @@ export const Constants = {
         "adjustment",
         "return_in",
         "return_out",
+      ],
+      voucher_type: [
+        "journal",
+        "payment",
+        "receipt",
+        "contra",
+        "sales",
+        "purchase",
       ],
     },
   },

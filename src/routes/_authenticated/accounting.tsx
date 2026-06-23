@@ -311,8 +311,8 @@ function VouchersTab({ companyId }: { companyId: string }) {
             </TableHeader>
             <TableBody>
               {vouchers.map((v) => (
-                <>
-                  <TableRow key={v.id} className="cursor-pointer" onClick={() => void loadEntries(v.id)}>
+                <Fragment key={v.id}>
+                  <TableRow className="cursor-pointer" onClick={() => void loadEntries(v.id)}>
                     <TableCell className="tabular-nums">{v.voucher_date}</TableCell>
                     <TableCell className="font-mono text-xs font-semibold">{v.voucher_no}</TableCell>
                     <TableCell><span className="rounded bg-muted px-2 py-0.5 text-[10px] uppercase tracking-wider">{v.voucher_type}</span></TableCell>
@@ -325,7 +325,7 @@ function VouchersTab({ companyId }: { companyId: string }) {
                     </TableCell>
                   </TableRow>
                   {expand === v.id && entries[v.id] && (
-                    <TableRow key={v.id + "-x"}>
+                    <TableRow>
                       <TableCell colSpan={6} className="bg-muted/30">
                         <Table>
                           <TableHeader>
@@ -348,7 +348,7 @@ function VouchersTab({ companyId }: { companyId: string }) {
                       </TableCell>
                     </TableRow>
                   )}
-                </>
+                </Fragment>
               ))}
             </TableBody>
           </Table>

@@ -1,6 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import { demoSeedSuccessToast, seedDemoData } from "@/lib/demo-seed";
 import {
   ArrowUpRight,
   Boxes,
@@ -11,6 +15,9 @@ import {
   Wallet,
   AlertCircle,
   Building2,
+  UserPlus,
+  Sparkles,
+  Loader2,
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -20,6 +27,22 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 function Dashboard() {
   const { currentCompany, companies, profile } = useAuth();
+  const [seeding, setSeeding] = useState(false);
+
+  const runFullDemoSeed = async () => {
+    if (!currentCompany) return;
+    setSeeding(true);
+    try {
+      const result = await seedDemoData(currentCompany.id);
+      if ("error" in result) {
+        toast.error(result.error);
+        return;
+      }
+      demoSeedSuccessToast(result.summary);
+    } finally {
+      setSeeding(false);
+    }
+  };
 
   if (companies.length === 0) {
     return (
@@ -76,22 +99,84 @@ function Dashboard() {
         <div className="flex gap-3">
           <AlertCircle className="mt-0.5 h-5 w-5 text-warning-foreground" />
           <div className="flex-1">
-            <p className="text-sm font-semibold text-foreground">Phase 1 of SmartERP</p>
+            <p className="text-sm font-semibold text-foreground">Demo data</p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Foundation is live: authentication, 5-role RBAC, multi-company (up to 5), and dashboard
-              shell. Phase 2 will add Customers, Suppliers, and Inventory CRUD — then transactions
-              start populating the metrics above.
+              Seed a single connected flow that touches every module: customer, supplier, products,
+              a posted sales invoice, a posted purchase bill, and a receipt + payment voucher.
+              Re-running is safe — existing records are kept.
             </p>
           </div>
-          <Button asChild variant="outline" size="sm">
-            <Link to="/companies">
-              Manage <ArrowUpRight className="ml-1 h-3 w-3" />
-            </Link>
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="default"
+              size="sm"
+              onClick={() => void runFullDemoSeed()}
+              disabled={seeding}
+            >
+              {seeding ? (
+                <Loader2 className="mr-1 h-3 w-3 animate-spin" />
+              ) : (
+                <Sparkles className="mr-1 h-3 w-3" />
+              )}
+              {seeding ? "Seeding…" : "Seed full demo"}
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => currentCompany && createDemoCustomer(currentCompany.id)}
+            >
+              <UserPlus className="mr-1 h-3 w-3" />
+              Demo customer
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/companies">
+                Manage <ArrowUpRight className="ml-1 h-3 w-3" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
     </div>
   );
+}
+
+async function createDemoCustomer(companyId: string) {
+  const { data: existing, error: lookupError } = await supabase
+    .from("customers")
+    .select("id")
+    .eq("company_id", companyId)
+    .eq("name", "Demo Customer")
+    .maybeSingle();
+
+  if (lookupError) {
+    toast.error(lookupError.message);
+    return;
+  }
+
+  if (existing) {
+    toast.info("Demo customer already exists");
+    return;
+  }
+
+  const { error } = await supabase.from("customers").insert({
+    company_id: companyId,
+    name: "Demo Customer",
+    email: "demo.customer@example.com",
+    phone: "9876543210",
+    billing_address: "Demo Market Road, Mumbai",
+    state: "Maharashtra",
+    state_code: "27",
+    credit_limit: 50000,
+    opening_balance: 1000,
+    notes: "Single dummy customer added for testing.",
+  });
+
+  if (error) {
+    toast.error(error.message);
+    return;
+  }
+
+  toast.success("Demo customer added");
 }
 
 function Stat({

@@ -1,3 +1,4 @@
+-- database: :memory:
 
 -- ============ ENUMS ============
 CREATE TYPE public.app_role AS ENUM (

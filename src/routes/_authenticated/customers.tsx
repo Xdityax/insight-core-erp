@@ -67,9 +67,19 @@ interface Customer {
 
 const schema = z.object({
   name: z.string().trim().min(2, "Name too short").max(120),
-  gst_number: z.string().trim().toUpperCase().optional().or(z.literal(""))
+  gst_number: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .optional()
+    .or(z.literal(""))
     .refine((v) => !v || GST_REGEX.test(v), "Invalid GSTIN"),
-  pan_number: z.string().trim().toUpperCase().optional().or(z.literal(""))
+  pan_number: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .optional()
+    .or(z.literal(""))
     .refine((v) => !v || PAN_REGEX.test(v), "Invalid PAN"),
   email: z.string().trim().email("Invalid email").optional().or(z.literal("")),
   phone: z.string().trim().max(20).optional().or(z.literal("")),
@@ -165,7 +175,9 @@ function CustomersPage() {
         <EmptyState
           icon={<Users className="h-10 w-10" />}
           title={search ? "No matches" : "No customers yet"}
-          description={search ? "Try a different search." : "Add your first customer to start invoicing."}
+          description={
+            search ? "Try a different search." : "Add your first customer to start invoicing."
+          }
           action={
             !search ? (
               <Button
@@ -198,9 +210,7 @@ function CustomersPage() {
                 <tr key={c.id}>
                   <td className="px-4 py-3">
                     <div className="font-semibold">{c.name}</div>
-                    {c.email && (
-                      <div className="text-xs text-muted-foreground">{c.email}</div>
-                    )}
+                    {c.email && <div className="text-xs text-muted-foreground">{c.email}</div>}
                   </td>
                   <td className="px-4 py-3 tabular text-xs">{c.gst_number ?? "—"}</td>
                   <td className="px-4 py-3 text-xs">
@@ -305,17 +315,17 @@ function CustomerDialog({
           notes: editing.notes ?? "",
         }
       : {
-          name: "",
-          gst_number: "",
-          pan_number: "",
-          email: "",
-          phone: "",
-          state_code: "",
-          billing_address: "",
-          shipping_address: "",
-          credit_limit: 0,
-          opening_balance: 0,
-          notes: "",
+          name: "Demo Customer",
+          gst_number: "27AAACA1234A1Z5",
+          pan_number: "AAACA1234A",
+          email: "demo.customer@example.com",
+          phone: "9876543210",
+          state_code: "27",
+          billing_address: "Demo Market Road, Mumbai",
+          shipping_address: "Demo Market Road, Mumbai",
+          credit_limit: 50000,
+          opening_balance: 1000,
+          notes: "Seeded demo customer — test data.",
         },
   });
 
@@ -350,7 +360,7 @@ function CustomerDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="max-w-2xl transform scale-[0.7]">
         <DialogHeader>
           <DialogTitle>{editing ? "Edit customer" : "New customer"}</DialogTitle>
           <DialogDescription>GSTIN, PAN, and state are validated.</DialogDescription>
@@ -361,10 +371,18 @@ function CustomerDialog({
           </Field>
           <div className="grid grid-cols-2 gap-3">
             <Field label="GSTIN" error={form.formState.errors.gst_number?.message}>
-              <Input {...form.register("gst_number")} placeholder="22AAAAA0000A1Z5" className="tabular uppercase" />
+              <Input
+                {...form.register("gst_number")}
+                placeholder="22AAAAA0000A1Z5"
+                className="tabular uppercase"
+              />
             </Field>
             <Field label="PAN" error={form.formState.errors.pan_number?.message}>
-              <Input {...form.register("pan_number")} placeholder="ABCDE1234F" className="tabular uppercase" />
+              <Input
+                {...form.register("pan_number")}
+                placeholder="ABCDE1234F"
+                className="tabular uppercase"
+              />
             </Field>
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -400,10 +418,21 @@ function CustomerDialog({
           </Field>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Opening balance (₹)">
-              <Input type="number" step="0.01" {...form.register("opening_balance")} className="tabular" />
+              <Input
+                type="number"
+                step="0.01"
+                {...form.register("opening_balance")}
+                className="tabular"
+              />
             </Field>
             <Field label="Credit limit (₹)">
-              <Input type="number" step="0.01" min="0" {...form.register("credit_limit")} className="tabular" />
+              <Input
+                type="number"
+                step="0.01"
+                min="0"
+                {...form.register("credit_limit")}
+                className="tabular"
+              />
             </Field>
           </div>
           <Field label="Notes">

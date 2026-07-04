@@ -223,9 +223,7 @@ function CompanyDialog({
       if (error) return toast.error(error.message);
       toast.success("Company updated");
     } else {
-      const { error } = await supabase
-        .from("companies")
-        .insert({ ...payload, owner_id: user.id });
+      const { error } = await supabase.from("companies").insert({ ...payload, owner_id: user.id });
       if (error) return toast.error(error.message);
       toast.success("Company created");
     }
@@ -237,16 +235,10 @@ function CompanyDialog({
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle>{editing ? "Edit company" : "New company"}</DialogTitle>
-          <DialogDescription>
-            GSTIN and PAN are validated against Indian formats.
-          </DialogDescription>
+          <DialogDescription>GSTIN and PAN are validated against Indian formats.</DialogDescription>
         </DialogHeader>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
-          <Field
-            label="Company name"
-            error={form.formState.errors.name?.message}
-            required
-          >
+          <Field label="Company name" error={form.formState.errors.name?.message} required>
             <Input {...form.register("name")} placeholder="Acme Traders Pvt Ltd" />
           </Field>
           <div className="grid grid-cols-2 gap-3">
@@ -341,7 +333,10 @@ function DeleteButton({ company, onDeleted }: { company: Company; onDeleted: () 
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+          <AlertDialogAction
+            onClick={onConfirm}
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+          >
             Delete
           </AlertDialogAction>
         </AlertDialogFooter>

@@ -4,7 +4,16 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { Boxes, Plus, Pencil, Trash2, Search, ArrowUpDown, AlertTriangle, History } from "lucide-react";
+import {
+  Boxes,
+  Plus,
+  Pencil,
+  Trash2,
+  Search,
+  ArrowUpDown,
+  AlertTriangle,
+  History,
+} from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -150,7 +159,12 @@ function InventoryPage() {
         title="Inventory"
         subtitle={`${total} item${total === 1 ? "" : "s"} in ${currentCompany.name}`}
         actions={
-          <Button onClick={() => { setEditing(null); setOpen(true); }}>
+          <Button
+            onClick={() => {
+              setEditing(null);
+              setOpen(true);
+            }}
+          >
             <Plus className="mr-1 h-4 w-4" /> New product
           </Button>
         }
@@ -161,7 +175,10 @@ function InventoryPage() {
           <Search className="pointer-events-none absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
             value={search}
-            onChange={(e) => { setPage(0); setSearch(e.target.value); }}
+            onChange={(e) => {
+              setPage(0);
+              setSearch(e.target.value);
+            }}
             placeholder="Search name, SKU, HSN…"
             className="pl-8"
           />
@@ -177,17 +194,28 @@ function InventoryPage() {
       </div>
 
       {loading ? (
-        <div className="rounded-lg border border-border bg-card p-10 text-center text-sm text-muted-foreground">Loading…</div>
+        <div className="rounded-lg border border-border bg-card p-10 text-center text-sm text-muted-foreground">
+          Loading…
+        </div>
       ) : rows.length === 0 ? (
         <EmptyState
           icon={<Boxes className="h-10 w-10" />}
           title={search || lowOnly ? "No matches" : "No products yet"}
-          description={search || lowOnly ? "Try a different filter." : "Add your first product or service."}
-          action={!search && !lowOnly ? (
-            <Button onClick={() => { setEditing(null); setOpen(true); }}>
-              <Plus className="mr-1 h-4 w-4" /> New product
-            </Button>
-          ) : null}
+          description={
+            search || lowOnly ? "Try a different filter." : "Add your first product or service."
+          }
+          action={
+            !search && !lowOnly ? (
+              <Button
+                onClick={() => {
+                  setEditing(null);
+                  setOpen(true);
+                }}
+              >
+                <Plus className="mr-1 h-4 w-4" /> New product
+              </Button>
+            ) : null
+          }
         />
       ) : (
         <div className="overflow-hidden rounded-lg border border-border bg-card">
@@ -205,7 +233,8 @@ function InventoryPage() {
             </thead>
             <tbody className="divide-y divide-border">
               {rows.map((p) => {
-                const low = p.product_type === "goods" && Number(p.current_stock) <= Number(p.reorder_level);
+                const low =
+                  p.product_type === "goods" && Number(p.current_stock) <= Number(p.reorder_level);
                 return (
                   <tr key={p.id}>
                     <td className="px-4 py-3 tabular text-xs font-mono">{p.sku}</td>
@@ -219,7 +248,9 @@ function InventoryPage() {
                     </td>
                     <td className="px-4 py-3 tabular text-xs">{p.hsn_code || p.sac_code || "—"}</td>
                     <td className="px-4 py-3 text-right tabular text-xs">{Number(p.gst_rate)}%</td>
-                    <td className="px-4 py-3 text-right tabular text-xs">{formatINR(p.sale_price)}</td>
+                    <td className="px-4 py-3 text-right tabular text-xs">
+                      {formatINR(p.sale_price)}
+                    </td>
                     <td className="px-4 py-3 text-right tabular text-xs">
                       {p.product_type === "service" ? (
                         <span className="text-muted-foreground">—</span>
@@ -227,7 +258,10 @@ function InventoryPage() {
                         <span className={low ? "font-semibold text-destructive" : ""}>
                           {formatQty(p.current_stock, p.unit)}
                           {low && (
-                            <span className="ml-1 inline-flex items-center" title={`Reorder at ${p.reorder_level}`}>
+                            <span
+                              className="ml-1 inline-flex items-center"
+                              title={`Reorder at ${p.reorder_level}`}
+                            >
                               <AlertTriangle className="h-3 w-3" />
                             </span>
                           )}
@@ -238,15 +272,32 @@ function InventoryPage() {
                       <div className="flex justify-end gap-1">
                         {p.product_type === "goods" && (
                           <>
-                            <Button size="sm" variant="ghost" onClick={() => setAdjustFor(p)} title="Adjust stock">
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => setAdjustFor(p)}
+                              title="Adjust stock"
+                            >
                               <ArrowUpDown className="h-3.5 w-3.5" />
                             </Button>
-                            <Button size="sm" variant="ghost" onClick={() => setHistoryFor(p)} title="Movements">
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => setHistoryFor(p)}
+                              title="Movements"
+                            >
                               <History className="h-3.5 w-3.5" />
                             </Button>
                           </>
                         )}
-                        <Button size="sm" variant="ghost" onClick={() => { setEditing(p); setOpen(true); }}>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            setEditing(p);
+                            setOpen(true);
+                          }}
+                        >
                           <Pencil className="h-3.5 w-3.5" />
                         </Button>
                         <DeleteBtn product={p} onDone={load} />
@@ -262,10 +313,26 @@ function InventoryPage() {
 
       {pages > 1 && (
         <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span>Page {page + 1} / {pages}</span>
+          <span>
+            Page {page + 1} / {pages}
+          </span>
           <div className="flex gap-2">
-            <Button size="sm" variant="outline" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>Previous</Button>
-            <Button size="sm" variant="outline" disabled={page + 1 >= pages} onClick={() => setPage((p) => p + 1)}>Next</Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={page === 0}
+              onClick={() => setPage((p) => p - 1)}
+            >
+              Previous
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={page + 1 >= pages}
+              onClick={() => setPage((p) => p + 1)}
+            >
+              Next
+            </Button>
           </div>
         </div>
       )}
@@ -275,25 +342,33 @@ function InventoryPage() {
         onOpenChange={setOpen}
         editing={editing}
         companyId={currentCompany.id}
-        onSaved={async () => { setOpen(false); await load(); }}
+        onSaved={async () => {
+          setOpen(false);
+          await load();
+        }}
       />
       {adjustFor && (
         <AdjustDialog
           product={adjustFor}
           companyId={currentCompany.id}
           onClose={() => setAdjustFor(null)}
-          onSaved={async () => { setAdjustFor(null); await load(); }}
+          onSaved={async () => {
+            setAdjustFor(null);
+            await load();
+          }}
         />
       )}
-      {historyFor && (
-        <HistoryDialog product={historyFor} onClose={() => setHistoryFor(null)} />
-      )}
+      {historyFor && <HistoryDialog product={historyFor} onClose={() => setHistoryFor(null)} />}
     </div>
   );
 }
 
 function ProductDialog({
-  open, onOpenChange, editing, companyId, onSaved,
+  open,
+  onOpenChange,
+  editing,
+  companyId,
+  onSaved,
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
@@ -319,9 +394,18 @@ function ProductDialog({
           reorder_level: Number(editing.reorder_level),
         }
       : {
-          sku: "", name: "", description: "", product_type: "goods",
-          hsn_code: "", sac_code: "", unit: "NOS", gst_rate: 18,
-          sale_price: 0, purchase_price: 0, opening_stock: 0, reorder_level: 0,
+          sku: "",
+          name: "",
+          description: "",
+          product_type: "goods",
+          hsn_code: "",
+          sac_code: "",
+          unit: "NOS",
+          gst_rate: 18,
+          sale_price: 0,
+          purchase_price: 0,
+          opening_stock: 0,
+          reorder_level: 0,
         },
   });
 
@@ -334,8 +418,8 @@ function ProductDialog({
       name: v.name,
       description: v.description || null,
       product_type: v.product_type,
-      hsn_code: v.product_type === "goods" ? (v.hsn_code || null) : null,
-      sac_code: v.product_type === "service" ? (v.sac_code || null) : null,
+      hsn_code: v.product_type === "goods" ? v.hsn_code || null : null,
+      sac_code: v.product_type === "service" ? v.sac_code || null : null,
       unit: v.unit,
       gst_rate: v.gst_rate,
       sale_price: v.sale_price,
@@ -360,7 +444,7 @@ function ProductDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="max-w-2xl transform scale-[0.7]">
         <DialogHeader>
           <DialogTitle>{editing ? "Edit product" : "New product"}</DialogTitle>
           <DialogDescription>Stock movements are tracked automatically.</DialogDescription>
@@ -368,8 +452,13 @@ function ProductDialog({
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
           <div className="grid grid-cols-3 gap-3">
             <Field label="Type">
-              <Select value={ptype} onValueChange={(v) => form.setValue("product_type", v as ProductType)}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+              <Select
+                value={ptype}
+                onValueChange={(v) => form.setValue("product_type", v as ProductType)}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="goods">Goods</SelectItem>
                   <SelectItem value="service">Service</SelectItem>
@@ -377,7 +466,11 @@ function ProductDialog({
               </Select>
             </Field>
             <Field label="SKU" required error={form.formState.errors.sku?.message}>
-              <Input {...form.register("sku")} placeholder="SKU-001" className="tabular uppercase font-mono" />
+              <Input
+                {...form.register("sku")}
+                placeholder="SKU-001"
+                className="tabular uppercase font-mono"
+              />
             </Field>
             <Field label="Unit">
               <Input {...form.register("unit")} placeholder="NOS / KG / LTR" />
@@ -404,10 +497,14 @@ function ProductDialog({
                 value={String(form.watch("gst_rate") ?? 18)}
                 onValueChange={(v) => form.setValue("gst_rate", Number(v))}
               >
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
                 <SelectContent>
                   {GST_RATES.map((r) => (
-                    <SelectItem key={r} value={String(r)}>{r}%</SelectItem>
+                    <SelectItem key={r} value={String(r)}>
+                      {r}%
+                    </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -415,10 +512,22 @@ function ProductDialog({
           </div>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Sale price (₹)">
-              <Input type="number" step="0.01" min="0" {...form.register("sale_price")} className="tabular" />
+              <Input
+                type="number"
+                step="0.01"
+                min="0"
+                {...form.register("sale_price")}
+                className="tabular"
+              />
             </Field>
             <Field label="Purchase price (₹)">
-              <Input type="number" step="0.01" min="0" {...form.register("purchase_price")} className="tabular" />
+              <Input
+                type="number"
+                step="0.01"
+                min="0"
+                {...form.register("purchase_price")}
+                className="tabular"
+              />
             </Field>
           </div>
           {ptype === "goods" && (
@@ -434,12 +543,20 @@ function ProductDialog({
                 />
               </Field>
               <Field label="Reorder level">
-                <Input type="number" step="0.001" min="0" {...form.register("reorder_level")} className="tabular" />
+                <Input
+                  type="number"
+                  step="0.001"
+                  min="0"
+                  {...form.register("reorder_level")}
+                  className="tabular"
+                />
               </Field>
             </div>
           )}
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+              Cancel
+            </Button>
             <Button type="submit" disabled={form.formState.isSubmitting}>
               {editing ? "Save changes" : "Create product"}
             </Button>
@@ -461,7 +578,10 @@ const adjustSchema = z.object({
 type AdjustForm = z.infer<typeof adjustSchema>;
 
 function AdjustDialog({
-  product, companyId, onClose, onSaved,
+  product,
+  companyId,
+  onClose,
+  onSaved,
 }: {
   product: Product;
   companyId: string;
@@ -498,20 +618,27 @@ function AdjustDialog({
 
   return (
     <Dialog open onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md transform scale-[0.7]">
         <DialogHeader>
           <DialogTitle>Adjust stock · {product.name}</DialogTitle>
           <DialogDescription>
-            Current: <span className="tabular font-semibold">{formatQty(product.current_stock, product.unit)}</span>
+            Current:{" "}
+            <span className="tabular font-semibold">
+              {formatQty(product.current_stock, product.unit)}
+            </span>
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
           <Field label="Movement">
             <Select
               value={form.watch("movement_type")}
-              onValueChange={(v) => form.setValue("movement_type", v as AdjustForm["movement_type"])}
+              onValueChange={(v) =>
+                form.setValue("movement_type", v as AdjustForm["movement_type"])
+              }
             >
-              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
               <SelectContent>
                 <SelectItem value="purchase">Purchase (+)</SelectItem>
                 <SelectItem value="sale">Sale (−)</SelectItem>
@@ -522,11 +649,25 @@ function AdjustDialog({
             </Select>
           </Field>
           <div className="grid grid-cols-2 gap-3">
-            <Field label={`Quantity (${product.unit})`} error={form.formState.errors.quantity?.message}>
-              <Input type="number" step="0.001" {...form.register("quantity")} className="tabular" />
+            <Field
+              label={`Quantity (${product.unit})`}
+              error={form.formState.errors.quantity?.message}
+            >
+              <Input
+                type="number"
+                step="0.001"
+                {...form.register("quantity")}
+                className="tabular"
+              />
             </Field>
             <Field label="Unit cost (₹)">
-              <Input type="number" step="0.01" min="0" {...form.register("unit_cost")} className="tabular" />
+              <Input
+                type="number"
+                step="0.01"
+                min="0"
+                {...form.register("unit_cost")}
+                className="tabular"
+              />
             </Field>
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -541,8 +682,12 @@ function AdjustDialog({
             <Textarea rows={2} {...form.register("notes")} />
           </Field>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
-            <Button type="submit" disabled={form.formState.isSubmitting}>Record movement</Button>
+            <Button type="button" variant="outline" onClick={onClose}>
+              Cancel
+            </Button>
+            <Button type="submit" disabled={form.formState.isSubmitting}>
+              Record movement
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>
@@ -578,17 +723,22 @@ function HistoryDialog({ product, onClose }: { product: Product; onClose: () => 
 
   return (
     <Dialog open onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="max-w-2xl transform scale-[0.7]">
         <DialogHeader>
           <DialogTitle>Stock movements · {product.name}</DialogTitle>
           <DialogDescription>
-            Current stock: <span className="tabular font-semibold">{formatQty(product.current_stock, product.unit)}</span>
+            Current stock:{" "}
+            <span className="tabular font-semibold">
+              {formatQty(product.current_stock, product.unit)}
+            </span>
           </DialogDescription>
         </DialogHeader>
         {loading ? (
           <div className="py-8 text-center text-sm text-muted-foreground">Loading…</div>
         ) : rows.length === 0 ? (
-          <div className="py-8 text-center text-sm text-muted-foreground">No movements recorded.</div>
+          <div className="py-8 text-center text-sm text-muted-foreground">
+            No movements recorded.
+          </div>
         ) : (
           <div className="max-h-[60vh] overflow-auto rounded-md border border-border">
             <table className="w-full text-sm">
@@ -607,12 +757,19 @@ function HistoryDialog({ product, onClose }: { product: Product; onClose: () => 
                   return (
                     <tr key={m.id}>
                       <td className="px-3 py-2 tabular text-xs">{m.movement_date}</td>
-                      <td className="px-3 py-2 text-xs capitalize">{m.movement_type.replace("_", " ")}</td>
-                      <td className="px-3 py-2 text-xs">{m.reference ?? "—"}</td>
-                      <td className={`px-3 py-2 text-right tabular text-xs font-semibold ${d >= 0 ? "text-success" : "text-destructive"}`}>
-                        {d >= 0 ? "+" : ""}{formatQty(d, product.unit)}
+                      <td className="px-3 py-2 text-xs capitalize">
+                        {m.movement_type.replace("_", " ")}
                       </td>
-                      <td className="px-3 py-2 text-right tabular text-xs">{formatINR(m.unit_cost)}</td>
+                      <td className="px-3 py-2 text-xs">{m.reference ?? "—"}</td>
+                      <td
+                        className={`px-3 py-2 text-right tabular text-xs font-semibold ${d >= 0 ? "text-success" : "text-destructive"}`}
+                      >
+                        {d >= 0 ? "+" : ""}
+                        {formatQty(d, product.unit)}
+                      </td>
+                      <td className="px-3 py-2 text-right tabular text-xs">
+                        {formatINR(m.unit_cost)}
+                      </td>
                     </tr>
                   );
                 })}
@@ -628,10 +785,22 @@ function HistoryDialog({ product, onClose }: { product: Product; onClose: () => 
   );
 }
 
-function Field({ label, required, error, children }: { label: string; required?: boolean; error?: string; children: React.ReactNode }) {
+function Field({
+  label,
+  required,
+  error,
+  children,
+}: {
+  label: string;
+  required?: boolean;
+  error?: string;
+  children: React.ReactNode;
+}) {
   return (
     <div>
-      <Label className="text-xs">{label} {required && <span className="text-destructive">*</span>}</Label>
+      <Label className="text-xs">
+        {label} {required && <span className="text-destructive">*</span>}
+      </Label>
       <div className="mt-1">{children}</div>
       {error && <p className="mt-1 text-xs text-destructive">{error}</p>}
     </div>
@@ -640,7 +809,10 @@ function Field({ label, required, error, children }: { label: string; required?:
 
 function DeleteBtn({ product, onDone }: { product: Product; onDone: () => void }) {
   const onConfirm = async () => {
-    const { error } = await supabase.from("products").update({ deleted_at: new Date().toISOString() }).eq("id", product.id);
+    const { error } = await supabase
+      .from("products")
+      .update({ deleted_at: new Date().toISOString() })
+      .eq("id", product.id);
     if (error) return toast.error(error.message);
     toast.success("Product deleted");
     onDone();
@@ -655,11 +827,18 @@ function DeleteBtn({ product, onDone }: { product: Product; onDone: () => void }
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Delete "{product.name}"?</AlertDialogTitle>
-          <AlertDialogDescription>Soft delete. Movement history is preserved.</AlertDialogDescription>
+          <AlertDialogDescription>
+            Soft delete. Movement history is preserved.
+          </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Delete</AlertDialogAction>
+          <AlertDialogAction
+            onClick={onConfirm}
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+          >
+            Delete
+          </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

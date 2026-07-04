@@ -56,12 +56,13 @@ function Landing() {
             TallyPrime-inspired · GST-ready
           </span>
           <h1 className="mt-4 text-5xl font-bold tracking-tight text-foreground md:text-6xl">
-            One workspace for billing,<br />
+            One workspace for billing,
+            <br />
             inventory & accounting
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground md:text-lg">
-            Run up to 5 companies, manage GST invoices, track stock, and close your books — all
-            from a fast, keyboard-friendly interface built for Indian SMBs.
+            Run up to 5 companies, manage GST invoices, track stock, and close your books — all from
+            a fast, keyboard-friendly interface built for Indian SMBs.
           </p>
           <div className="mt-8 flex justify-center gap-3">
             <Button asChild size="lg">
@@ -77,12 +78,36 @@ function Landing() {
 
         <section className="mt-20 grid gap-4 md:grid-cols-3">
           {[
-            { icon: Receipt, title: "GST Billing", desc: "Tax invoices, e-way bills, CGST/SGST/IGST auto-split." },
-            { icon: Boxes, title: "Inventory", desc: "Stock in/out, transfers, batch & expiry, low-stock alerts." },
-            { icon: BookOpen, title: "Double-entry", desc: "Vouchers, ledgers, day book, trial balance." },
-            { icon: Landmark, title: "Banking", desc: "Accounts, deposits, transfers, reconciliation." },
-            { icon: FileText, title: "Reports", desc: "P&L, Balance Sheet, GSTR-1, GSTR-3B, exports." },
-            { icon: ShieldCheck, title: "Multi-company", desc: "Up to 5 companies, role-based access, audit logs." },
+            {
+              icon: Receipt,
+              title: "GST Billing",
+              desc: "Tax invoices, e-way bills, CGST/SGST/IGST auto-split.",
+            },
+            {
+              icon: Boxes,
+              title: "Inventory",
+              desc: "Stock in/out, transfers, batch & expiry, low-stock alerts.",
+            },
+            {
+              icon: BookOpen,
+              title: "Double-entry",
+              desc: "Vouchers, ledgers, day book, trial balance.",
+            },
+            {
+              icon: Landmark,
+              title: "Banking",
+              desc: "Accounts, deposits, transfers, reconciliation.",
+            },
+            {
+              icon: FileText,
+              title: "Reports",
+              desc: "P&L, Balance Sheet, GSTR-1, GSTR-3B, exports.",
+            },
+            {
+              icon: ShieldCheck,
+              title: "Multi-company",
+              desc: "Up to 5 companies, role-based access, audit logs.",
+            },
           ].map(({ icon: Icon, title, desc }) => (
             <div key={title} className="rounded-lg border border-border bg-card p-5">
               <Icon className="h-6 w-6 text-primary" />

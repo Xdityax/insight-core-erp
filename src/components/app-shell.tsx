@@ -14,6 +14,18 @@ import {
   ChevronDown,
   LogOut,
   Plus,
+  FolderTree,
+  Percent,
+  BadgeIndianRupee,
+  FileText,
+  WalletCards,
+  CreditCard,
+  Barcode,
+  BellRing,
+  History,
+  DatabaseBackup,
+  ShieldCheck,
+  KeyRound,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
@@ -26,17 +38,59 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+type ProfileSummary = { full_name: string | null; email: string | null } | null;
+
+function capitalizeWords(value: string) {
+  return value
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => word[0].toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+}
+
+function getDisplayName(profile: ProfileSummary) {
+  if (!profile) return "User";
+  if (profile.full_name?.trim()) return capitalizeWords(profile.full_name.trim());
+  if (profile.email?.trim()) {
+    const local = profile.email.split("@")[0] ?? "";
+    const normalized = local.replace(/[._-]+/g, " ").trim();
+    return capitalizeWords(normalized);
+  }
+  return "User";
+}
+
+function getRoleLabel(role?: string) {
+  if (!role) return "Member";
+  return role
+    .split("_")
+    .filter(Boolean)
+    .map((word) => word[0].toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+}
+
 const NAV: { to: string; label: string; icon: typeof LayoutDashboard; phase?: number }[] = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/companies", label: "Companies", icon: Building2 },
   { to: "/customers", label: "Customers", icon: Users },
   { to: "/suppliers", label: "Suppliers", icon: Truck },
+  { to: "/categories", label: "Categories", icon: FolderTree },
   { to: "/inventory", label: "Inventory", icon: Boxes },
   { to: "/sales", label: "Sales", icon: Receipt },
+  { to: "/billing", label: "Billing", icon: BadgeIndianRupee },
   { to: "/purchases", label: "Purchases", icon: ShoppingCart },
+  { to: "/gst", label: "GST", icon: Percent },
   { to: "/accounting", label: "Accounting", icon: BookOpen },
+  { to: "/vouchers", label: "Vouchers", icon: FileText },
   { to: "/banking", label: "Banking", icon: Landmark },
+  { to: "/outstanding", label: "Outstanding", icon: WalletCards },
+  { to: "/payments", label: "Payments", icon: CreditCard },
+  { to: "/barcodes", label: "Barcode & QR", icon: Barcode },
   { to: "/reports", label: "Reports", icon: FileBarChart2 },
+  { to: "/notifications", label: "Notifications", icon: BellRing },
+  { to: "/audit", label: "Audit Logs", icon: History },
+  { to: "/backup", label: "Backup", icon: DatabaseBackup },
+  { to: "/security", label: "Security", icon: KeyRound },
+  { to: "/admin", label: "Admin", icon: ShieldCheck },
 ];
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -111,9 +165,7 @@ function TopBar() {
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm" className="gap-2">
               <Building2 className="h-4 w-4 text-primary" />
-              <span className="font-semibold">
-                {currentCompany?.name ?? "No company"}
-              </span>
+              <span className="font-semibold">{currentCompany?.name ?? "No company"}</span>
               <ChevronDown className="h-3 w-3 opacity-60" />
             </Button>
           </DropdownMenuTrigger>
@@ -122,9 +174,7 @@ function TopBar() {
               Switch company · {companies.length}/5
             </DropdownMenuLabel>
             {companies.length === 0 && (
-              <div className="px-2 py-2 text-xs text-muted-foreground">
-                No companies yet.
-              </div>
+              <div className="px-2 py-2 text-xs text-muted-foreground">No companies yet.</div>
             )}
             {companies.map((c) => (
               <DropdownMenuItem
@@ -149,7 +199,8 @@ function TopBar() {
           </DropdownMenuContent>
         </DropdownMenu>
         <div className="hidden text-xs text-muted-foreground md:block">
-          FY {currentCompany?.financial_year_start?.slice(0, 4) ?? "—"} · {currentCompany?.currency ?? "INR"}
+          FY {currentCompany?.financial_year_start?.slice(0, 4) ?? "—"} ·{" "}
+          {currentCompany?.currency ?? "INR"}
         </div>
       </div>
 
@@ -158,12 +209,25 @@ function TopBar() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="sm" className="gap-2">
               <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
-                {(profile?.full_name ?? profile?.email ?? "?").slice(0, 1).toUpperCase()}
+                {(() => {
+                  if (!profile?.full_name?.trim() && !profile?.email?.trim()) return "U";
+                  const displayName = getDisplayName(profile);
+                  const parts = displayName.split(/\s+/).filter(Boolean);
+                  if (parts.length === 0) return "U";
+                  if (parts.length === 1) {
+                    const p = parts[0];
+                    if (p.length === 1) return p.toUpperCase();
+                    return (p.slice(0, 1) + p.slice(-1)).toUpperCase();
+                  }
+                  const first = parts[0].slice(0, 1).toUpperCase();
+                  const last = parts[parts.length - 1].slice(0, 1).toUpperCase();
+                  return `${first}${last}`;
+                })()}
               </div>
               <div className="hidden flex-col text-left leading-tight md:flex">
-                <span className="text-xs font-medium">{profile?.full_name ?? profile?.email}</span>
+                <span className="text-xs font-medium">{getDisplayName(profile)}</span>
                 <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                  {roles[0]?.replace("_", " ") ?? "member"}
+                  {getRoleLabel(roles[0])}
                 </span>
               </div>
               <ChevronDown className="h-3 w-3 opacity-60" />

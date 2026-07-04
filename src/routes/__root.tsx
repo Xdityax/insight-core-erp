@@ -89,8 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "SmartERP — Cloud ERP for Indian businesses" },
       {
         property: "og:description",
-        content:
-          "Billing, inventory, GST and double-entry accounting in one cloud workspace.",
+        content: "Billing, inventory, GST and double-entry accounting in one cloud workspace.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

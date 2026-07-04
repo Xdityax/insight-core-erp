@@ -27,7 +27,9 @@ export function computeLine(input: LineInput, interState: boolean): LineComputed
   const discount = gross * (input.discount_pct / 100);
   const taxable = r2(gross - discount);
   const tax = r2(taxable * (input.gst_rate / 100));
-  let cgst = 0, sgst = 0, igst = 0;
+  let cgst = 0,
+    sgst = 0,
+    igst = 0;
   if (interState) {
     igst = tax;
   } else {
@@ -48,10 +50,13 @@ export interface DocTotals {
   total: number;
 }
 
-export function computeTotals(
-  lines: (LineInput & LineComputed)[],
-): DocTotals {
-  let subtotal = 0, discount_total = 0, cgst_total = 0, sgst_total = 0, igst_total = 0, gross_total = 0;
+export function computeTotals(lines: (LineInput & LineComputed)[]): DocTotals {
+  let subtotal = 0,
+    discount_total = 0,
+    cgst_total = 0,
+    sgst_total = 0,
+    igst_total = 0,
+    gross_total = 0;
   for (const l of lines) {
     const gross = l.quantity * l.rate;
     const disc = gross * (l.discount_pct / 100);

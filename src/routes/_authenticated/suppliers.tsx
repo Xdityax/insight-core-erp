@@ -65,9 +65,19 @@ interface Supplier {
 
 const schema = z.object({
   name: z.string().trim().min(2).max(120),
-  gst_number: z.string().trim().toUpperCase().optional().or(z.literal(""))
+  gst_number: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .optional()
+    .or(z.literal(""))
     .refine((v) => !v || GST_REGEX.test(v), "Invalid GSTIN"),
-  pan_number: z.string().trim().toUpperCase().optional().or(z.literal(""))
+  pan_number: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .optional()
+    .or(z.literal(""))
     .refine((v) => !v || PAN_REGEX.test(v), "Invalid PAN"),
   email: z.string().trim().email("Invalid email").optional().or(z.literal("")),
   phone: z.string().trim().max(20).optional().or(z.literal("")),
@@ -127,7 +137,12 @@ function SuppliersPage() {
         title="Suppliers"
         subtitle={`${total} supplier${total === 1 ? "" : "s"} in ${currentCompany.name}`}
         actions={
-          <Button onClick={() => { setEditing(null); setOpen(true); }}>
+          <Button
+            onClick={() => {
+              setEditing(null);
+              setOpen(true);
+            }}
+          >
             <Plus className="mr-1 h-4 w-4" /> New supplier
           </Button>
         }
@@ -138,7 +153,10 @@ function SuppliersPage() {
           <Search className="pointer-events-none absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
             value={search}
-            onChange={(e) => { setPage(0); setSearch(e.target.value); }}
+            onChange={(e) => {
+              setPage(0);
+              setSearch(e.target.value);
+            }}
             placeholder="Search name, GSTIN, phone, email…"
             className="pl-8"
           />
@@ -146,17 +164,28 @@ function SuppliersPage() {
       </div>
 
       {loading ? (
-        <div className="rounded-lg border border-border bg-card p-10 text-center text-sm text-muted-foreground">Loading…</div>
+        <div className="rounded-lg border border-border bg-card p-10 text-center text-sm text-muted-foreground">
+          Loading…
+        </div>
       ) : rows.length === 0 ? (
         <EmptyState
           icon={<Truck className="h-10 w-10" />}
           title={search ? "No matches" : "No suppliers yet"}
-          description={search ? "Try a different search." : "Add your first supplier to record purchases."}
-          action={!search ? (
-            <Button onClick={() => { setEditing(null); setOpen(true); }}>
-              <Plus className="mr-1 h-4 w-4" /> New supplier
-            </Button>
-          ) : null}
+          description={
+            search ? "Try a different search." : "Add your first supplier to record purchases."
+          }
+          action={
+            !search ? (
+              <Button
+                onClick={() => {
+                  setEditing(null);
+                  setOpen(true);
+                }}
+              >
+                <Plus className="mr-1 h-4 w-4" /> New supplier
+              </Button>
+            ) : null
+          }
         />
       ) : (
         <div className="overflow-hidden rounded-lg border border-border bg-card">
@@ -184,13 +213,22 @@ function SuppliersPage() {
                     {INDIAN_STATES.find((x) => x.code === s.state_code)?.name ?? "—"}
                   </td>
                   <td className="px-4 py-3 tabular text-xs">{s.phone ?? "—"}</td>
-                  <td className="px-4 py-3 text-right tabular text-xs">{formatINR(s.opening_balance)}</td>
+                  <td className="px-4 py-3 text-right tabular text-xs">
+                    {formatINR(s.opening_balance)}
+                  </td>
                   <td className="px-4 py-3 text-right tabular text-xs">
                     {s.payment_terms_days ? `${s.payment_terms_days}d` : "—"}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-1">
-                      <Button size="sm" variant="ghost" onClick={() => { setEditing(s); setOpen(true); }}>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => {
+                          setEditing(s);
+                          setOpen(true);
+                        }}
+                      >
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
                       <DeleteBtn supplier={s} onDone={load} />
@@ -205,10 +243,26 @@ function SuppliersPage() {
 
       {pages > 1 && (
         <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span>Page {page + 1} / {pages}</span>
+          <span>
+            Page {page + 1} / {pages}
+          </span>
           <div className="flex gap-2">
-            <Button size="sm" variant="outline" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>Previous</Button>
-            <Button size="sm" variant="outline" disabled={page + 1 >= pages} onClick={() => setPage((p) => p + 1)}>Next</Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={page === 0}
+              onClick={() => setPage((p) => p - 1)}
+            >
+              Previous
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={page + 1 >= pages}
+              onClick={() => setPage((p) => p + 1)}
+            >
+              Next
+            </Button>
           </div>
         </div>
       )}
@@ -218,14 +272,21 @@ function SuppliersPage() {
         onOpenChange={setOpen}
         editing={editing}
         companyId={currentCompany.id}
-        onSaved={async () => { setOpen(false); await load(); }}
+        onSaved={async () => {
+          setOpen(false);
+          await load();
+        }}
       />
     </div>
   );
 }
 
 function SupplierDialog({
-  open, onOpenChange, editing, companyId, onSaved,
+  open,
+  onOpenChange,
+  editing,
+  companyId,
+  onSaved,
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
@@ -249,8 +310,16 @@ function SupplierDialog({
           notes: editing.notes ?? "",
         }
       : {
-          name: "", gst_number: "", pan_number: "", email: "", phone: "",
-          state_code: "", billing_address: "", payment_terms_days: 0, opening_balance: 0, notes: "",
+          name: "Demo Supplier",
+          gst_number: "29AAACB9876B1Z2",
+          pan_number: "AAACB9876B",
+          email: "sales@demosupplier.example",
+          phone: "9123456780",
+          state_code: "29",
+          billing_address: "Demo Industrial Area, Bengaluru",
+          payment_terms_days: 30,
+          opening_balance: 0,
+          notes: "Seeded demo supplier — test data.",
         },
   });
 
@@ -284,7 +353,7 @@ function SupplierDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="max-w-2xl transform scale-[0.7]">
         <DialogHeader>
           <DialogTitle>{editing ? "Edit supplier" : "New supplier"}</DialogTitle>
           <DialogDescription>GSTIN, PAN, and state are validated.</DialogDescription>
@@ -314,10 +383,14 @@ function SupplierDialog({
               value={form.watch("state_code") ?? ""}
               onValueChange={(v) => form.setValue("state_code", v)}
             >
-              <SelectTrigger><SelectValue placeholder="Select state" /></SelectTrigger>
+              <SelectTrigger>
+                <SelectValue placeholder="Select state" />
+              </SelectTrigger>
               <SelectContent>
                 {INDIAN_STATES.map((s) => (
-                  <SelectItem key={s.code} value={s.code}>{s.code} · {s.name}</SelectItem>
+                  <SelectItem key={s.code} value={s.code}>
+                    {s.code} · {s.name}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -327,17 +400,29 @@ function SupplierDialog({
           </Field>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Opening balance (₹)">
-              <Input type="number" step="0.01" {...form.register("opening_balance")} className="tabular" />
+              <Input
+                type="number"
+                step="0.01"
+                {...form.register("opening_balance")}
+                className="tabular"
+              />
             </Field>
             <Field label="Payment terms (days)">
-              <Input type="number" min="0" {...form.register("payment_terms_days")} className="tabular" />
+              <Input
+                type="number"
+                min="0"
+                {...form.register("payment_terms_days")}
+                className="tabular"
+              />
             </Field>
           </div>
           <Field label="Notes">
             <Textarea rows={2} {...form.register("notes")} />
           </Field>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+              Cancel
+            </Button>
             <Button type="submit" disabled={form.formState.isSubmitting}>
               {editing ? "Save changes" : "Create supplier"}
             </Button>
@@ -348,10 +433,22 @@ function SupplierDialog({
   );
 }
 
-function Field({ label, required, error, children }: { label: string; required?: boolean; error?: string; children: React.ReactNode }) {
+function Field({
+  label,
+  required,
+  error,
+  children,
+}: {
+  label: string;
+  required?: boolean;
+  error?: string;
+  children: React.ReactNode;
+}) {
   return (
     <div>
-      <Label className="text-xs">{label} {required && <span className="text-destructive">*</span>}</Label>
+      <Label className="text-xs">
+        {label} {required && <span className="text-destructive">*</span>}
+      </Label>
       <div className="mt-1">{children}</div>
       {error && <p className="mt-1 text-xs text-destructive">{error}</p>}
     </div>
@@ -360,7 +457,10 @@ function Field({ label, required, error, children }: { label: string; required?:
 
 function DeleteBtn({ supplier, onDone }: { supplier: Supplier; onDone: () => void }) {
   const onConfirm = async () => {
-    const { error } = await supabase.from("suppliers").update({ deleted_at: new Date().toISOString() }).eq("id", supplier.id);
+    const { error } = await supabase
+      .from("suppliers")
+      .update({ deleted_at: new Date().toISOString() })
+      .eq("id", supplier.id);
     if (error) return toast.error(error.message);
     toast.success("Supplier deleted");
     onDone();
@@ -379,7 +479,12 @@ function DeleteBtn({ supplier, onDone }: { supplier: Supplier; onDone: () => voi
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Delete</AlertDialogAction>
+          <AlertDialogAction
+            onClick={onConfirm}
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+          >
+            Delete
+          </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
